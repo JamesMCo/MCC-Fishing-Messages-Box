@@ -42,9 +42,9 @@ public class MCCFishingMessagesMod implements ClientModInitializer {
 
         InputHandler.init();
 
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, FISHING_NOTIFICATION_HUD_LAYER, (context, tickCounter) -> {
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, FISHING_NOTIFICATION_HUD_LAYER, (context) -> {
             if (CLIENT.player != null && isOnMCCIsland()) {
-                fishingChatBox.render(context, CLIENT.mouseHandler.xpos(), CLIENT.mouseHandler.ypos(), tickCounter);
+                fishingChatBox.render(context, CLIENT.mouseHandler.getScaledXPos(CLIENT.getWindow()), CLIENT.mouseHandler.getScaledYPos(CLIENT.getWindow()));
             }
         });
         ClientReceiveMessageEvents.ALLOW_GAME.register(

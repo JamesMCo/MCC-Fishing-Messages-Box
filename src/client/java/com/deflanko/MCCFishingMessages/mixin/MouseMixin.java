@@ -8,6 +8,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import static com.deflanko.MCCFishingMessages.MCCFishingMessagesMod.CLIENT;
+
 @Mixin(MouseHandler.class)
 public class MouseMixin {
     @Inject(method = "onScroll", at = @At("RETURN"))
@@ -20,9 +22,9 @@ public class MouseMixin {
     @Inject(method = "onButton", at = @At("HEAD"))
     private void onMouseButton(long handle, MouseButtonInfo rawButtonInfo, int action, CallbackInfo ci) {
         if (MCCFishingMessagesMod.isOnMCCIsland() && MCCFishingMessagesMod.fishingChatBox != null && action == 1) { // 1 = press
-            double x = MCCFishingMessagesMod.CLIENT.mouseHandler.xpos();
-            double y = MCCFishingMessagesMod.CLIENT.mouseHandler.ypos();
-            MCCFishingMessagesMod.fishingChatBox.mouseClicked(x, y, rawButtonInfo.button());
+            double x = CLIENT.mouseHandler.getScaledXPos(CLIENT.getWindow());
+            double y = CLIENT.mouseHandler.getScaledYPos(CLIENT.getWindow());
+            MCCFishingMessagesMod.fishingChatBox.mouseClicked(x, y, rawButtonInfo);
         }
     }
 }

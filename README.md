@@ -12,6 +12,10 @@ Download the [latest version](https://modrinth.com/mod/mcc-fishing-messages-mod)
 
 The following mods are required to be installed (dependencies):
 
+### 26.4
+* [Fabric API v0.169.2+](https://modrinth.com/mod/fabric-api/version/0.169.2+26.4)
+* [Yacl v3.9.11+](https://modrinth.com/mod/yacl/version/3.9.11+26.4-fabric)
+
 ### 26.3
 * [Fabric API v0.160.5+](https://modrinth.com/mod/fabric-api/version/0.160.5+26.3)
 * [Yacl v3.9.7+](https://modrinth.com/mod/yacl/version/3.9.7+26.3-fabric)
